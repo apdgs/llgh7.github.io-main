@@ -12,6 +12,7 @@
   --teal: #1f8580;
   --amber: #d9a63a;
   --shadow: 0 18px 50px rgba(32, 36, 46, 0.1);
+  --header-bg: rgba(247, 247, 244, 0.9);
   --radius: 8px;
   --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
     "Noto Sans SC", system-ui, -apple-system, sans-serif;
@@ -33,6 +34,7 @@
   --teal: #4db5af;
   --amber: #e5b64b;
   --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  --header-bg: rgba(23, 26, 32, 0.92);
 }
 
 *,
@@ -52,7 +54,7 @@ body {
   font-size: 16px;
   line-height: 1.75;
   color: var(--ink);
-  background: var(--ink);
+  background: var(--bg);
 }
 
 img {
@@ -67,18 +69,23 @@ a {
 
 ::selection {
   color: #fff;
-  background: var(--ink);
+  background: var(--accent);
 }
 
 .skip-link {
-  position: absolute;
-  top: -60px;
-  left: 16px;
+  position: fixed;
+  top: -80px;
+  left: 20px;
   z-index: 100;
-  padding: 8px 14px;
-  color: #fff;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--bg);
   background: var(--ink);
   border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: top 0.2s ease;
 }
 
 .skip-link:focus {
@@ -95,13 +102,10 @@ a {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(247, 247, 244, 0.9);
+  background: var(--header-bg);
   border-bottom: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
-}
-
-[data-theme="dark"] .site-header {
-  background: rgba(23, 26, 32, 0.92);
 }
 
 .header-inner {
@@ -208,7 +212,7 @@ a:focus-visible {
 }
 
 .hero {
-  padding: 78px 0 72px;
+  padding: 44px 0 72px;
   background-color: var(--bg);
   background-image: linear-gradient(var(--line) 1px, transparent 1px),
     linear-gradient(90deg, var(--line) 1px, transparent 1px);
@@ -216,6 +220,231 @@ a:focus-visible {
   background-size: 38px 38px;
   border-bottom: 1px solid var(--line);
 }
+
+/* 头部影像轮播：像一张压在格纸上的照片 */
+.hero-reel {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 56px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  aspect-ratio: 16 / 7;
+  max-height: 440px;
+}
+
+.reel-track {
+  position: absolute;
+  inset: 0;
+}
+
+.reel-slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.9s ease;
+}
+
+.reel-slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.reel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.reel-slide.is-active img {
+  animation: reel-zoom 7s ease-out forwards;
+}
+
+.hero-reel.is-paused .reel-slide img {
+  animation-play-state: paused;
+}
+
+/* 缓慢推近，让静止的图有呼吸感 */
+@keyframes reel-zoom {
+  from {
+    transform: scale(1.02);
+  }
+
+  to {
+    transform: scale(1.09);
+  }
+}
+
+.reel-slide::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(180deg,
+      rgba(18, 20, 24, 0.3) 0%,
+      rgba(18, 20, 24, 0) 34%,
+      rgba(18, 20, 24, 0.62) 100%);
+  pointer-events: none;
+}
+
+.reel-bar {
+  position: absolute;
+  right: 20px;
+  bottom: 18px;
+  z-index: 3;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.reel-caption {
+  position: absolute;
+  bottom: 20px;
+  left: 24px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 56%;
+  color: #fff;
+  text-shadow: 0 1px 14px rgba(12, 14, 18, 0.6);
+}
+
+.reel-index {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.reel-title {
+  font-family: var(--serif);
+  font-size: 23px;
+  line-height: 1.4;
+}
+
+.reel-dots {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.reel-dot {
+  position: relative;
+  width: 26px;
+  height: 16px;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  transition: width 0.25s ease;
+}
+
+.reel-dot::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  content: "";
+  background: rgba(255, 255, 255, 0.45);
+  border-radius: 2px;
+  transform: translateY(-50%);
+  transition: background 0.2s ease;
+}
+
+.reel-dot:hover::before {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.reel-dot[aria-current="true"] {
+  width: 44px;
+}
+
+.reel-dot[aria-current="true"]::before {
+  background: var(--accent);
+}
+
+.reel-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.reel-btn {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  cursor: pointer;
+  place-items: center;
+  color: #fff;
+  background: rgba(20, 23, 28, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: var(--radius);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.reel-btn:hover {
+  background: rgba(20, 23, 28, 0.58);
+  border-color: #fff;
+  transform: translateY(-1px);
+}
+
+.reel-dot:focus-visible,
+.reel-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.reel-toggle .reel-icon-play {
+  display: none;
+}
+
+.hero-reel.is-user-paused .reel-toggle .reel-icon-pause {
+  display: none;
+}
+
+.hero-reel.is-user-paused .reel-toggle .reel-icon-play {
+  display: block;
+}
+
+/* 底边细线：显示这一张还剩多久 */
+.reel-timer {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 3;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.reel-timer span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--accent);
+  animation: reel-timer var(--reel-duration, 5200ms) linear forwards;
+}
+
+.hero-reel.is-paused .reel-timer span {
+  animation-play-state: paused;
+}
+
+@keyframes reel-timer {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
 
 .hero-grid {
   display: grid;
@@ -704,7 +933,7 @@ a:focus-visible {
   }
 
   .hero {
-    padding: 52px 0 48px;
+    padding: 28px 0 48px;
   }
 
   .hero h1 {
@@ -801,5 +1030,60 @@ a:focus-visible {
     bottom: 16px;
     width: 44px;
     height: 44px;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-reel {
+    margin-bottom: 40px;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero-reel {
+    margin-bottom: 32px;
+    aspect-ratio: 4 / 3;
+  }
+
+  .reel-bar {
+    right: 14px;
+    bottom: 14px;
+    gap: 10px;
+  }
+
+  .reel-caption {
+    bottom: 16px;
+    left: 16px;
+    max-width: 50%;
+  }
+
+  .reel-title {
+    font-size: 17px;
+  }
+
+  .reel-dots {
+    display: none;
+  }
+
+  .reel-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel-slide {
+    transition: none;
+  }
+
+  .reel-slide.is-active img {
+    animation: none;
+  }
+
+  .reel-timer span {
+    width: 100%;
+    opacity: 0.4;
+    animation: none;
   }
 }

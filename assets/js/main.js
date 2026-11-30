@@ -31,6 +31,159 @@
     });
   }
 
+  /* 头部影像轮播 */
+  const reel = document.querySelector(".hero-reel");
+  if (reel) {
+    const slides = Array.prototype.slice.call(reel.querySelectorAll(".reel-slide"));
+    const dots = Array.prototype.slice.call(reel.querySelectorAll(".reel-dot"));
+    const prevBtn = reel.querySelector(".reel-prev");
+    const nextBtn = reel.querySelector(".reel-next");
+    const toggleBtn = reel.querySelector(".reel-toggle");
+    const timerFill = reel.querySelector(".reel-timer span");
+    const interval = parseInt(reel.dataset.interval, 10) || 5200;
+
+    let index = 0;
+    let timer = 0;
+    let userPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let hovered = false;
+    let focused = false;
+    let inView = true;
+    let touchStart = null;
+
+    reel.style.setProperty("--reel-duration", interval + "ms");
+
+    function resetTimerBar() {
+      if (!timerFill) return;
+      timerFill.style.animation = "none";
+      void timerFill.offsetWidth;
+      timerFill.style.animation = "";
+    }
+
+    function activate(next) {
+      index = (next + slides.length) % slides.length;
+      slides.forEach(function (slide, n) {
+        const active = n === index;
+        slide.classList.toggle("is-active", active);
+        slide.setAttribute("aria-hidden", String(!active));
+      });
+      dots.forEach(function (dot, n) {
+        if (n === index) {
+          dot.setAttribute("aria-current", "true");
+        } else {
+          dot.removeAttribute("aria-current");
+        }
+      });
+      resetTimerBar();
+    }
+
+    function isPlaying() {
+      return !userPaused && !hovered && !focused && inView && !document.hidden;
+    }
+
+    function sync() {
+      const playing = isPlaying();
+      reel.classList.toggle("is-paused", !playing);
+      reel.classList.toggle("is-user-paused", userPaused);
+      if (toggleBtn) {
+        toggleBtn.setAttribute("aria-label", userPaused ? "开始自动播放" : "暂停自动播放");
+      }
+      window.clearInterval(timer);
+      timer = 0;
+      if (playing) {
+        resetTimerBar();
+        timer = window.setInterval(function () {
+          activate(index + 1);
+        }, interval);
+      }
+    }
+
+    function go(next) {
+      activate(next);
+      sync();
+    }
+
+    prevBtn && prevBtn.addEventListener("click", function () {
+      go(index - 1);
+    });
+    nextBtn && nextBtn.addEventListener("click", function () {
+      go(index + 1);
+    });
+    dots.forEach(function (dot, n) {
+      dot.addEventListener("click", function () {
+        go(n);
+      });
+    });
+    toggleBtn &&
+      toggleBtn.addEventListener("click", function () {
+        userPaused = !userPaused;
+        sync();
+      });
+
+    reel.addEventListener("mouseenter", function () {
+      hovered = true;
+      sync();
+    });
+    reel.addEventListener("mouseleave", function () {
+      hovered = false;
+      sync();
+    });
+    reel.addEventListener("focusin", function () {
+      focused = true;
+      sync();
+    });
+    reel.addEventListener("focusout", function (event) {
+      if (reel.contains(event.relatedTarget)) return;
+      focused = false;
+      sync();
+    });
+
+    reel.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        go(index - 1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        go(index + 1);
+      }
+    });
+
+    reel.addEventListener(
+      "touchstart",
+      function (event) {
+        const touch = event.changedTouches[0];
+        touchStart = { x: touch.clientX, y: touch.clientY };
+      },
+      { passive: true }
+    );
+    reel.addEventListener(
+      "touchend",
+      function (event) {
+        if (!touchStart) return;
+        const touch = event.changedTouches[0];
+        const dx = touch.clientX - touchStart.x;
+        const dy = touch.clientY - touchStart.y;
+        touchStart = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          go(index + (dx < 0 ? 1 : -1));
+        }
+      },
+      { passive: true }
+    );
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(
+        function (entries) {
+          inView = entries[0].isIntersecting;
+          sync();
+        },
+        { threshold: 0.25 }
+      ).observe(reel);
+    }
+
+    document.addEventListener("visibilitychange", sync);
+    sync();
+  }
+
   const bar = document.querySelector(".progress-bar");
   if (bar) {
     const update = function () {

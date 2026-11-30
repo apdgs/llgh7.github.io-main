@@ -46,6 +46,62 @@
 
   <main id="main">
     <section class="hero">
+      <div class="wrap">
+        <div class="hero-reel" id="hero-reel" role="region" aria-roledescription="轮播" aria-label="影像札记" data-interval="5200">
+          <div class="reel-track">
+            <figure class="reel-slide is-active" role="group" aria-roledescription="幻灯片" aria-label="第 1 张，共 3 张">
+              <img src="123/f678eff84d3ec18e34a40a78295dabfcac2db90c.jpg" alt="影像札记之一：光落在日常的缝隙里" width="1728" height="1080">
+              <figcaption class="reel-caption">
+                <span class="reel-index">01 / 03</span>
+                <span class="reel-title">光落在日常的缝隙里</span>
+              </figcaption>
+            </figure>
+            <figure class="reel-slide" role="group" aria-roledescription="幻灯片" aria-label="第 2 张，共 3 张" aria-hidden="true">
+              <img src="123/v2-980297b19cb6029f6cd746e66eb41fcd_r.jpg" alt="影像札记之二：远处的风景，近处的心情" width="1280" height="724" loading="lazy">
+              <figcaption class="reel-caption">
+                <span class="reel-index">02 / 03</span>
+                <span class="reel-title">远处的风景，近处的心情</span>
+              </figcaption>
+            </figure>
+            <figure class="reel-slide" role="group" aria-roledescription="幻灯片" aria-label="第 3 张，共 3 张" aria-hidden="true">
+              <img src="123/w700d1q75cms.jpg" alt="影像札记之三：安静地，等一个下午" width="700" height="437" loading="lazy">
+              <figcaption class="reel-caption">
+                <span class="reel-index">03 / 03</span>
+                <span class="reel-title">安静地，等一个下午</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="reel-bar">
+            <div class="reel-dots" role="group" aria-label="选择图片">
+              <button class="reel-dot" type="button" aria-label="第 1 张：光落在日常的缝隙里" aria-current="true"></button>
+              <button class="reel-dot" type="button" aria-label="第 2 张：远处的风景，近处的心情"></button>
+              <button class="reel-dot" type="button" aria-label="第 3 张：安静地，等一个下午"></button>
+            </div>
+            <div class="reel-controls">
+              <button class="reel-btn reel-prev" type="button" aria-label="上一张">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 5l-7 7 7 7"></path>
+                </svg>
+              </button>
+              <button class="reel-btn reel-next" type="button" aria-label="下一张">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 5l7 7-7 7"></path>
+                </svg>
+              </button>
+              <button class="reel-btn reel-toggle" type="button" aria-label="暂停自动播放">
+                <svg class="reel-icon reel-icon-pause" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M7 5h3.2v14H7zM13.8 5H17v14h-3.2z"></path>
+                </svg>
+                <svg class="reel-icon reel-icon-play" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.5v13l11-6.5z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="reel-timer" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="eyebrow">个人博客 · 2026</p>
