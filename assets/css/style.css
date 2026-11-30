@@ -52,7 +52,7 @@ body {
   font-size: 16px;
   line-height: 1.75;
   color: var(--ink);
-  background: var(--bg);
+  background: #ff0000;
 }
 
 img {
@@ -67,7 +67,7 @@ a {
 
 ::selection {
   color: #fff;
-  background: var(--accent);
+  background: #ff0000;
 }
 
 .skip-link {
